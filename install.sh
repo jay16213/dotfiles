@@ -82,9 +82,14 @@ backup_and_copy_dotfiles() {
         echo "Backing up existing .p10k.zsh -> .p10k.zsh.bak.$timestamp"
         cp "$HOME/.p10k.zsh" "$HOME/.p10k.zsh.bak.$timestamp"
     fi
+    if [ -f "$HOME/.zprofile" ]; then
+        echo "Backing up existing .zprofile -> .zprofile.bak.$timestamp"
+        cp "$HOME/.zprofile" "$HOME/.zprofile.bak.$timestamp"
+    fi
 
-    echo "Copying repository zshrc and .p10k.zsh to home"
+    echo "Copying repository zshrc, zprofile and .p10k.zsh to home"
     cp -f zshrc "$HOME/.zshrc"
+    cp -f zprofile "$HOME/.zprofile"
     if [ -f .p10k.zsh ]; then
         cp -f .p10k.zsh "$HOME/.p10k.zsh"
     fi
