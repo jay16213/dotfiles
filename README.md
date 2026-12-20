@@ -4,7 +4,7 @@ My dotfiles, including zsh, vim, and git
 ## Usage
 
 ### Setup zsh, oh-my-zsh and powerlevel10k
-Use `install.sh` to install [oh-my-zsh](https://ohmyz.sh/) and [powerlevel10k](https://github.com/romkatv/powerlevel10k) to your system, and it will replace your `.zshrc` if it is already exists (the original `.zshrc` will be renamed to `.zshrc.bak`)
+Use `install.sh` to install [oh-my-zsh](https://ohmyz.sh/) and [powerlevel10k](https://github.com/romkatv/powerlevel10k) to your system, and it will replace your `.zshrc`, `.zprofile` and `.p10k.zsh` if they already exist (the originals are backed up as `<file>.bak.<timestamp>`)
 ```bash
 ./install.sh
 ```

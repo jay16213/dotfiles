@@ -86,6 +86,10 @@ plugins=(
   virtualenv
 )
 
+# Docker CLI completions (installed by Docker Desktop). Added to fpath before
+# oh-my-zsh, so the compinit that oh-my-zsh runs picks them up.
+[[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -124,3 +128,10 @@ fi
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+# nvm: ~/.zprofile already loads nvm in login shells; load it here only if it isn't yet
+export NVM_DIR="$HOME/.nvm"
+command -v nvm >/dev/null 2>&1 || { [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; }
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+export PATH="$HOME/.local/bin:$PATH"
